@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Editable To-Do List</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 40px;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      padding: 10px;
+      margin: 5px 0;
+      background: #fff;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+    input[type="text"] {
+      width: 95%;
+      padding: 8px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Editable To-Do List</h1>
+  <ul id="taskList">
+    <li>Learn JavaScript</li>
+    <li>Practice CSS</li>
+    <li>Build To-Do App</li>
+  </ul>
+
+  <script>
+    $(document).ready(function() {
+      // Handle double-click on task
+      $("#taskList").on("dblclick", "li", function() {
+        let currentText = $(this).text();
+        let inputBox = $("<input type='text'>").val(currentText);
+        $(this).html(inputBox);
+        inputBox.focus();
+
+        // Save on Enter key
+        inputBox.keydown(function(e) {
+          if (e.key === "Enter") {
+            let updatedText = $(this).val();
+            $(this).parent().text(updatedText);
+          }
+        });
+
+        // Save on losing focus
+        inputBox.blur(function() {
+          let updatedText = $(this).val();
+          $(this).parent().text(updatedText);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
